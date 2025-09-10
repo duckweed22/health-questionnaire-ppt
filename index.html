@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能健康问卷平台PPT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        .presentation {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* 幻灯片1 - 封面 */
+        .slide-1 {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3c72 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .slide-1 h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .slide-1 .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .authority-logos {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .logo-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-item .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .logo-item .title {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .logo-item .desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* 幻灯片2 - 痛点分析 */
+        .slide-2 {
+            background: white;
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .pain-card {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #e74c3c;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .solution-card {
+            background: #f0f8f0;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #27ae60;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 幻灯片3 - 用户体验 */
+        .slide-3 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 10%, #4facfe 100%);
+            color: white;
+        }
+
+        .user-journey {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .journey-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            min-width: 180px;
+            margin: 10px;
+        }
+
+        .journey-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: white;
+        }
+
+        .journey-step:last-child::after {
+            display: none;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 2rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .demo-interface {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px dashed rgba(255,255,255,0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 视频播放器样式 */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-cover:hover {
+            opacity: 0.9;
+        }
+
+        .video-cover.hidden {
+            display: none;
+        }
+
+        /* 二维码样式 */
+        .qr-container {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .qr-container:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-container img {
+            width: 130px;
+            height: 130px;
+            border-radius: 5px;
+        }
+
+        .qr-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .qr-fallback.show {
+            display: flex;
+        }
+
+        /* 体验说明样式 */
+        .experience-features {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .experience-features p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        /* 报告截图展示样式 */
+        .report-screenshots {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .screenshots-grid {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .screenshot-item {
+            flex: 0 0 auto;
+            text-align: center;
+            background: #000;
+            border-radius: 15px;
+            padding: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .screenshot-img {
+            width: 200px;
+            height: 450px;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .screenshot-caption {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px;
+            margin-top: 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .value-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .value-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* 幻灯片4 - 用户反馈 */
+        .slide-4 {
+            background: white;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(0,0,0,0.1);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* 幻灯片5 - 商家价值 */
+        .slide-5 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .business-benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.8);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.9);
+        }
+
+        .revenue-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .revenue-column {
+            background: rgba(255,255,255,0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .before-revenue {
+            border-left: 5px solid #e74c3c;
+        }
+
+        .after-revenue {
+            border-left: 5px solid #27ae60;
+        }
+
+        /* 幻灯片6 - 合作方案 */
+        .slide-6 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .pricing-plans {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .plan-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .plan-card.featured {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .cta-section {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 通用样式 */
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .slide h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .slide p {
+            margin-bottom: 10px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 20px;
+            }
+            
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide h2 {
+                font-size: 2rem;
+            }
+            
+            .pain-points,
+            .business-benefits,
+            .testimonials,
+            .revenue-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .value-grid,
+            .stats,
+            .pricing-plans {
+                grid-template-columns: 1fr;
+            }
+            
+            .authority-logos {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .user-journey {
+                flex-direction: column;
+            }
+            
+            .journey-step::after {
+                content: '↓';
+                bottom: -20px;
+                right: 50%;
+                transform: translateX(50%);
+                top: auto;
+            }
+            
+            .journey-step:last-child::after {
+                display: none;
+            }
+            
+            /* 视频和二维码响应式 */
+            .video-container {
+                max-width: 100%;
+            }
+            
+            .video-container video {
+                height: 200px;
+            }
+            
+            .qr-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .qr-container img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .experience-features {
+                max-width: 100%;
+                margin-top: 15px;
+            }
+            
+            /* 截图展示移动端适配 */
+            .screenshots-grid {
+                gap: 10px;
+                padding: 5px 0;
+            }
+            
+            .screenshot-item {
+                padding: 6px;
+            }
+            
+            .screenshot-img {
+                width: 150px;
+                height: 340px;
+            }
+            
+            .screenshot-caption {
+                font-size: 0.7rem;
+                padding: 6px;
+            }
+            
+            /* 核心价值展示移动端适配 */
+            .core-value-grid {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+            }
+            
+            .core-value-item {
+                padding: 15px !important;
+            }
+            
+            /* 项目背书移动端适配 */
+            .authority-section {
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 20px !important;
+            }
+            
+            .authority-item {
+                max-width: 90% !important;
+                min-width: unset !important;
+            }
+        }
+
+        /* 滚动指示器 */
+        .scroll-indicator {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .scroll-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-dot.active {
+            background: #667eea;
+            transform: scale(1.3);
+        }
+
+        .scroll-dot:hover {
+            background: #667eea;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- 幻灯片1: B端产品介绍 -->
+        <div class="slide slide-1" id="slide1">
+            <h1>智能健康评估系统</h1>
+            <div class="subtitle">为保健品销售商家提供专业化的客户服务工具</div>
+            
+            <div class="authority-logos">
+                <div class="logo-item">
+                    <div class="icon">🏛️</div>
+                    <div class="title">中国营养学会</div>
+                    <div class="desc">权威标准</div>
+                </div>
+                <div class="logo-item">
+                    <div class="icon">🎓</div>
+                    <div class="title">上海交通大学</div>
+                    <div class="desc">科研支撑</div>
+                </div>
+                <div class="logo-item">
+                    <div class="icon">⚗️</div>
+                    <div class="title">专业营养/AI团队</div>
+                    <div class="desc">严格把关</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; font-size: 1.3rem;">
+                <p style="margin-top: 15px; opacity: 0.9;">基于中国营养学会标准的AI智能健康评估系统</p>
+                <p style="margin-top: 15px; opacity: 0.9;">帮助商家从"推销产品"升级为"专业健康服务"</p>
+            </div>
+
+            <!-- 核心价值突出展示 -->
+            <div style="background: rgba(255,255,255,0.15); border-radius: 20px; padding: 30px; margin: 40px auto; max-width: 800px; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                <h3 style="text-align: center; margin-bottom: 25px; font-size: 1.8rem; color: #ffeb3b;">🎯 核心商业价值</h3>
+                <div class="core-value-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                    <div class="core-value-item" style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; border: 2px solid rgba(46, 204, 113, 0.5);">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">⭐</div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 10px; color: #2ecc71;">提升客户信任度</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">专业评估报告+权威背书，让客户感受到专业服务价值</p>
+                    </div>
+                    <div class="core-value-item" style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; border: 2px solid rgba(231, 76, 60, 0.5);">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">📉</div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 10px; color: #e74c3c;">降低退货率</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">精准匹配客户需求，推荐真正适合的产品</p>
+                    </div>
+                    <div class="core-value-item" style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; border: 2px solid rgba(52, 152, 219, 0.5);">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🔄</div>
+                        <h4 style="font-size: 1.3rem; margin-bottom: 10px; color: #3498db;">增加复购率</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">个性化方案+持续服务，让客户看到真实效果</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片2: 商家价值与收益 -->
+        <div class="slide slide-2" id="slide2">
+            <h2 style="color: #2c5aa0;">为保健品销售商家带来的核心价值</h2>
+            
+            <div class="business-benefits">
+                <div class="benefit-card">
+                    <h4>📉 显著降低退货率</h4>
+                    <p><strong>传统模式问题：</strong>客户盲目购买，不了解产品是否适合自己，导致大量退货</p>
+                    <p><strong>解决方案：</strong>通过专业健康评估，精准匹配客户需求，推荐真正适合的产品</p>
+                    <p style="margin-top: 15px; color: #27ae60; font-weight: bold;">💡 退货率降低60-80%</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4>🔄 大幅提升复购率</h4>
+                    <p><strong>传统模式问题：</strong>客户购买后缺乏专业指导，效果不明显，复购率低</p>
+                    <p><strong>解决方案：</strong>提供个性化健康方案和持续跟踪服务，让客户看到真实效果</p>
+                    <p style="margin-top: 15px; color: #27ae60; font-weight: bold;">💡 复购率提升3-5倍</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4>⭐ 提升客户体验和信任度</h4>
+                    <p><strong>传统模式问题：</strong>客户对商家专业度存疑，购买决策困难</p>
+                    <p><strong>解决方案：</strong>专业评估报告+权威背书，让客户感受到专业服务价值</p>
+                    <p style="margin-top: 15px; color: #27ae60; font-weight: bold;">💡 客户满意度提升90%+</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4>💰 增加客单价和利润率</h4>
+                    <p><strong>传统模式问题：</strong>价格竞争激烈，利润率低，客单价难以提升</p>
+                    <p><strong>解决方案：</strong>从卖产品升级为卖服务，专业价值支撑更高定价</p>
+                    <p style="margin-top: 15px; color: #27ae60; font-weight: bold;">💡 客单价提升50-100%</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); padding: 25px; border-radius: 15px; text-align: center; margin-top: 30px;">
+                <h4>🎯 核心竞争优势</h4>
+                <p style="margin-top: 15px; font-size: 1.1rem;">从"推销产品"升级为"专业健康服务"，建立差异化竞争壁垒</p>
+            </div>
+        </div>
+
+        <!-- 幻灯片3: 报告截图展示 -->
+        <div class="slide slide-3" id="slide3">
+            <h2>专业健康评估报告展示</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 30px;">基于中国营养学会标准的AI智能分析，为每位客户生成个性化健康报告</p>
+            
+            <!-- 报告截图展示区域 -->
+            <div style="margin: 30px 0;">
+                <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 25px; text-align: center;">
+                    <div class="report-screenshots">
+                        <!-- 截图横向平铺容器 -->
+                        <div class="screenshots-grid">
+                            <div class="screenshot-item">
+                                <img src="https://i.postimg.cc/QCdBbwVM/Slice-1.png" alt="" class="screenshot-img">
+                                <div class="screenshot-caption">健康状况分析</div>
+                            </div>
+                            <div class="screenshot-item">
+                                <img src="https://i.postimg.cc/J4tDHf96/Slice-2.png" alt="" class="screenshot-img">
+                                <div class="screenshot-caption">改善潜力分析</div>
+                            </div>
+                            <div class="screenshot-item">
+                                <img src="https://i.postimg.cc/jqMn5xkn/Slice-3.png" alt="" class="screenshot-img">
+                                <div class="screenshot-caption">核心问题分析</div>
+                            </div>
+                            <div class="screenshot-item">
+                                <img src="https://i.postimg.cc/t4xs2hRF/Slice-4.png" alt="" class="screenshot-img">
+                                <div class="screenshot-caption">专属产品推荐</div>
+                            </div>
+                            <div class="screenshot-item">
+                                <img src="https://i.postimg.cc/rFbd1hT8/Slice-5.png" alt="" class="screenshot-img">
+                                <div class="screenshot-caption">30天执行计划</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="icon" style="color: #ffeb3b;">🎯</div>
+                    <h4>精准个性化</h4>
+                    <p>基于客户独特体质和需求，生成专属健康方案</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon" style="color: #4caf50;">🔬</div>
+                    <h4>科学权威性</h4>
+                    <p>中国营养学会标准+交大科研成果，专业性值得信赖</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon" style="color: #ff9800;">⚡</div>
+                    <h4>简单高效性</h4>
+                    <p>3-5分钟完成评估，30秒生成专业报告</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 幻灯片4: 项目背书 -->
+        <div class="slide slide-4" id="slide4">
+            <h2 style="color: #2c5aa0;">权威机构背书与专业保障</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 30px;">基于权威机构标准，为商家提供专业可信的健康评估服务</p>
+            
+            <div class="authority-section" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; max-width: 1200px; margin: 40px auto; padding: 20px 0;">
+                <div class="authority-item" style="background: rgba(255,255,255,0.9); color: #333; padding: 30px; border-radius: 15px; text-align: center; flex: 1; min-width: 300px; max-width: 350px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                    <div class="icon" style="font-size: 4rem; color: #2c5aa0; margin-bottom: 15px;">🏛️</div>
+                    <div class="title" style="font-size: 1.5rem; font-weight: bold; margin: 15px 0;">中国营养学会</div>
+                    <div class="desc" style="font-size: 1.1rem; margin-bottom: 15px;">权威标准制定机构</div>
+                    <p style="font-size: 0.9rem; color: #666; line-height: 1.6;">基于中国营养学会发布的《中国居民膳食指南》和营养评估标准，确保评估结果的科学性和权威性</p>
+                </div>
+                
+                <div class="authority-item" style="background: rgba(255,255,255,0.9); color: #333; padding: 30px; border-radius: 15px; text-align: center; flex: 1; min-width: 300px; max-width: 350px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                    <div class="icon" style="font-size: 4rem; color: #2c5aa0; margin-bottom: 15px;">🎓</div>
+                    <div class="title" style="font-size: 1.5rem; font-weight: bold; margin: 15px 0;">上海交通大学</div>
+                    <div class="desc" style="font-size: 1.1rem; margin-bottom: 15px;">科研技术支撑</div>
+                    <p style="font-size: 0.9rem; color: #666; line-height: 1.6;">上海交通大学营养与健康研究所提供AI算法和数据分析技术支持，确保评估的准确性和智能化水平</p>
+                </div>
+                
+                <div class="authority-item" style="background: rgba(255,255,255,0.9); color: #333; padding: 30px; border-radius: 15px; text-align: center; flex: 1; min-width: 300px; max-width: 350px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                    <div class="icon" style="font-size: 4rem; color: #2c5aa0; margin-bottom: 15px;">⚗️</div>
+                    <div class="title" style="font-size: 1.5rem; font-weight: bold; margin: 15px 0;">专业团队</div>
+                    <div class="desc" style="font-size: 1.1rem; margin-bottom: 15px;">严格质量把关</div>
+                    <p style="font-size: 0.9rem; color: #666; line-height: 1.6;">营养专家+AI技术团队双重把关，确保每个评估结果都经过专业审核，为商家提供可靠的产品推荐依据</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); padding: 25px; border-radius: 15px; text-align: center; margin-top: 30px;">
+                <h4>🛡️ 质量保障承诺</h4>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: #2c5aa0;">科学严谨</div>
+                        <div style="font-size: 0.9rem; color: #666;">基于权威标准，确保评估科学性</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: #2c5aa0;">专业可靠</div>
+                        <div style="font-size: 0.9rem; color: #666;">专家团队审核，保证结果准确性</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: #2c5aa0;">持续更新</div>
+                        <div style="font-size: 0.9rem; color: #666;">跟随最新研究，保持技术先进性</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片6: 合作方案
+        <div class="slide slide-6" id="slide6">
+            <h2>合作方案与行动计划</h2>
+            
+            <div class="pricing-plans">
+                <div class="plan-card">
+                    <div class="plan-badge">🥉 体验版</div>
+                    <div class="plan-price">¥999<span style="font-size: 1rem;">/月</span></div>
+                    <ul class="plan-features">
+                        <li>4套健康问卷系统</li>
+                        <li>AI智能分析报告</li>
+                        <li>基础产品推荐库</li>
+                        <li>客户数据统计</li>
+                        <li>在线技术支持</li>
+                    </ul>
+                    <p style="margin-top: 15px; opacity: 0.8;">适合：初次尝试的商家</p>
+                </div>
+                
+                <div class="plan-card featured">
+                    <div class="plan-badge">🥈 专业版</div>
+                    <div class="plan-price">¥1999<span style="font-size: 1rem;">/月</span></div>
+                    <ul class="plan-features">
+                        <li>包含体验版全部功能</li>
+                        <li>个性化品牌定制</li>
+                        <li>专家产品库（500+）</li>
+                        <li>专家咨询服务</li>
+                        <li>营销物料支持</li>
+                        <li>数据分析报表</li>
+                    </ul>
+                    <p style="margin-top: 15px;">适合：专业经营的商家</p>
+                </div>
+                
+                <div class="plan-card">
+                    <div class="plan-badge">🥇 旗舰版</div>
+                    <div class="plan-price">¥3999<span style="font-size: 1rem;">/月</span></div>
+                    <ul class="plan-features">
+                        <li>包含专业版全部功能</li>
+                        <li>独家合作产品渠道</li>
+                        <li>专家团队深度合作</li>
+                        <li>区域独家代理权</li>
+                        <li>线下培训支持</li>
+                        <li>专属客户经理</li>
+                    </ul>
+                    <p style="margin-top: 15px; opacity: 0.8;">适合：行业领先的商家</p>
+                </div>
+            </div> -->
+
+            <!-- <div class="cta-section">
+                <h3>🎁 限时启动优惠</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 20px 0;">
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                        <strong>✨ 首月免费试用</strong><br>
+                        零风险体验专业系统
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                        <strong>🎁 价值5000元礼包</strong><br>
+                        营销物料+培训支持
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                        <strong>👨‍⚕️ 专家1对1指导</strong><br>
+                        个性化经营策略制定
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                        <strong>🛡️ 成功保障</strong><br>
+                        30天不满意全额退款
+                    </div>
+                </div>
+
+                <div style="margin: 30px 0; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h4>⚡ 为什么要现在行动？</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px;">
+                        <div>
+                            <strong>⏰ 时间窗口</strong><br>
+                            健康消费升级趋势明显
+                        </div>
+                        <div>
+                            <strong>🚀 先发优势</strong><br>
+                            率先建立专业形象
+                        </div>
+                        <div>
+                            <strong>🎯 竞争壁垒</strong><br>
+                            专业护城河难以模仿
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h4>📞 立即联系我们</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+                        <div>🔥 咨询热线：400-XXX-XXXX</div>
+                        <div>💬 微信：HealthAI-2025</div>
+                        <div>📧 邮箱：partner@healthai.com</div>
+                        <div>🌐 官网：www.healthai.com</div>
+                    </div>
+                </div>
+
+                <button class="cta-button" onclick="alert('感谢您的关注！请联系我们的专业顾问了解详情，或扫码体验产品功能')">
+                    🚀 立即开启合作
+                </button>
+                
+                <div style="margin-top: 30px; font-size: 1.3rem; font-weight: bold;">
+                    💭 健康产业的未来属于专业服务<br>
+                    先人一步，赢得先机<br>
+                    <span style="color: #ffeb3b;">机会稍纵即逝，您准备好了吗？</span>
+                </div>
+            </div> -->
+        </div>
+    </div>
+
+    <!-- 滚动指示器 -->
+    <div class="scroll-indicator">
+        <div class="scroll-dot active" onclick="scrollToSlide('slide1')" title="产品介绍"></div>
+        <div class="scroll-dot" onclick="scrollToSlide('slide2')" title="商家价值"></div>
+        <div class="scroll-dot" onclick="scrollToSlide('slide3')" title="报告展示"></div>
+        <div class="scroll-dot" onclick="scrollToSlide('slide4')" title="项目背书"></div>
+    </div>
+
+    <script>
+        // 滚动指示器功能
+        function scrollToSlide(slideId) {
+            document.getElementById(slideId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // 视频播放功能
+        function playVideo(coverElement) {
+            const videoContainer = coverElement.parentElement;
+            const video = videoContainer.querySelector('video');
+            
+            // 隐藏封面
+            coverElement.classList.add('hidden');
+            
+            // 播放视频
+            video.play().catch(function(error) {
+                console.log('视频播放失败:', error);
+                // 如果播放失败，显示封面
+                coverElement.classList.remove('hidden');
+            });
+        }
+
+
+        // 监听滚动事件，更新指示器状态
+        window.addEventListener('scroll', function() {
+            const slides = document.querySelectorAll('.slide');
+            const scrollDots = document.querySelectorAll('.scroll-dot');
+            const windowHeight = window.innerHeight;
+            const scrollTop = window.pageYOffset;
+
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideHeight = slide.offsetHeight;
+                
+                // 检查幻灯片是否在视窗中心附近
+                if (scrollTop >= slideTop - windowHeight/2 && 
+                    scrollTop < slideTop + slideHeight - windowHeight/2) {
+                    
+                    // 更新指示器状态
+                    scrollDots.forEach(dot => dot.classList.remove('active'));
+                    scrollDots[index].classList.add('active');
+                }
+            });
+        });
+
+        // 平滑滚动增强
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有内部链接添加平滑滚动
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // 添加滚动动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有卡片元素
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.pain-card, .solution-card, .benefit-card, .testimonial-card, .value-card, .stat-item, .plan-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
